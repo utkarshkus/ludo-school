@@ -4,7 +4,7 @@ A Ludo game that teaches the rules. No ads, no accounts, no network calls after 
 
 What is in this folder
 ----------------------
-index.html      the whole game (rules engine, lessons, helper, computer players)
+index.html      the whole game (rules engine, lessons, helper, computer players, voice player)
 manifest.json   app name, colours and icons for installing
 sw.js           offline cache, so the game opens with no connection
 icons/          app icons (192, 512, 512 maskable)
@@ -40,6 +40,18 @@ If the child account is refused
 - If Chrome in Family Link is set to approved sites only, approve the game's address. The app shows the game through Chrome.
 - Fallback 1: Family Link, child, Signed-in devices, the device, "Apps from unknown sources", then install the APK directly.
 - Fallback 2: open the address in Chrome on the child's phone and choose "Add to Home screen". Same game, no Play Store.
+
+The voice
+---------
+voice/lines.json        every spoken line: clip id -> the exact words
+voice/generations.json  where each clip was made (ElevenLabs flow, node and generation ids; voice: Priya)
+voice/<id>.mp3          the recorded clips, one per line
+tools/build_voice.py    run after adding or changing clips; it wires them into index.html and sw.js
+voice-check.html        open on the hosted site to play every clip and check it by ear
+
+A line with no clip is read by the phone's own voice, so the game works with any subset of clips.
+To change a line: edit the words in index.html and in voice/lines.json, record the new clip, save it as
+voice/<id>.mp3, run tools/build_voice.py, bump VERSION in sw.js, and redeploy.
 
 Changing the game later
 -----------------------

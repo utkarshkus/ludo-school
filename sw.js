@@ -1,5 +1,5 @@
 // Ludo School offline cache. Bump VERSION whenever any file changes.
-const VERSION = 'ludo-school-v6';
+const VERSION = 'ludo-school-v7';
 const FILES = [
   './',
   'index.html',
@@ -11,9 +11,17 @@ const FILES = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png'
 ];
+// Recorded voice clips. This line is written by tools/build_voice.py.
+/*VOICE-START*/const VOICE = [];/*VOICE-END*/
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(VERSION)
+      .then((c) => c.addAll(FILES).then(() =>
+        // The game must install even if a clip fails to download; a missing clip falls back to the phone's voice.
+        Promise.allSettled(VOICE.map((f) => c.add(f)))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -25,6 +33,7 @@ self.addEventListener('activate', (e) => {
 });
 
 // Cache first, so the game opens with no connection. Falls back to the network, then to the game page.
+// Audio is answered whole from the cache, without Range handling, which is fine for clips this short.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(

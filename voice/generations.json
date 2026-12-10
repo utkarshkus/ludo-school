@@ -1,0 +1,331 @@
+{
+ "flow_id": "IsBaljivaNBUiMXVqRa5",
+ "voice": "Priya (cAH4YVTUer5jdQZqS1Pr)",
+ "model": "eleven_v4",
+ "clips": {
+  "tap-red": {
+   "node_id": "1GvWBbltHtEHTYQiBwF6",
+   "generation_id": "nMl0UXtjnYdx4eydmS34"
+  },
+  "tap-green": {
+   "node_id": "tsnuvDG1wrZC4nIZtKDm",
+   "generation_id": "AQ3MfIOqwEswZXrMTcgT"
+  },
+  "tap-yellow": {
+   "node_id": "J4H9v4BZTTPm3AJ5whiY",
+   "generation_id": "dc0HdO994Du5CeSExEoO"
+  },
+  "tap-blue": {
+   "node_id": "WQMjlTwvxNRdHZUyAcNL",
+   "generation_id": "6qCjf0jv3BGU9nE8zT6W"
+  },
+  "roll-1": {
+   "node_id": "6QjyUzzrfyZeH7w7CN6m",
+   "generation_id": "i4gjb8HdynXSx9r5WWWy"
+  },
+  "roll-2": {
+   "node_id": "CUPvQHb7ebsLsmyILdKL",
+   "generation_id": "MRX9erkv101cVStRXitZ"
+  },
+  "roll-3": {
+   "node_id": "nUTGFu0wPpfdwjk9EbDe",
+   "generation_id": "QJmjd8vD4eEjJuG5x6Gv"
+  },
+  "roll-4": {
+   "node_id": "lW4Hpv9uApR2K3MGJmc5",
+   "generation_id": "4QUcF56u6aq3t3R4lWMS"
+  },
+  "roll-5": {
+   "node_id": "2YGJXlXHZBOgQbrAHibn",
+   "generation_id": "5KWUFn65lDxH4ibFGe99"
+  },
+  "roll-6": {
+   "node_id": "wTvz74FPwwKOZOnfwHJ8",
+   "generation_id": "wPMBhjB3lvPRkgoGYCHP"
+  },
+  "count-1": {
+   "node_id": "Lh8hMY9SnHXsRywzAaJe",
+   "generation_id": "Sjb2e01dC82RsIuQmPh2"
+  },
+  "count-2": {
+   "node_id": "srgJRRqBjLz0KksjfQ76",
+   "generation_id": "R38h4gR3ezNb7cPEBMrH"
+  },
+  "count-3": {
+   "node_id": "nWKXcj7nq8EMtLVd4nfX",
+   "generation_id": "tgPWFvKix26zmYJH2YY9"
+  },
+  "count-4": {
+   "node_id": "Qp1PaOy3B80bggTiZF9O",
+   "generation_id": "QatK7MBHdIcYWVhJOwPo"
+  },
+  "count-5": {
+   "node_id": "nkvg81j5oSGQX9phPhjZ",
+   "generation_id": "HCg8kPCn3lrZ1tVXFDpK"
+  },
+  "count-6": {
+   "node_id": "aCOBiLedQjMtKsyLHvZx",
+   "generation_id": "j7SDh31th6oMAQr7piwI"
+  },
+  "tap-glowing": {
+   "node_id": "cFXDVBLtGEEO15ij5VnL",
+   "generation_id": "sjKMo6XBYANS5RFw4dzE"
+  },
+  "bring-out": {
+   "node_id": "Gds5dTQgoqRBDnjH7IZl",
+   "generation_id": "xPAm9idA7k2uyS1bCUif"
+  },
+  "only-six": {
+   "node_id": "8DjBNJ4DJ7jRHV99NnVh",
+   "generation_id": "tUahiJ7LK4AERn5pgbcv"
+  },
+  "no-move": {
+   "node_id": "88twhSsSl0oG3pBl3jaB",
+   "generation_id": "r32v5gE9VBDqi9hCSXE3"
+  },
+  "roll-again": {
+   "node_id": "wGOdFJzkwHfYLvheZBgx",
+   "generation_id": "NswA33yhC2OMr3mK94wp"
+  },
+  "sent-red-green": {
+   "node_id": "FZHzrc5NgFTLOyNosFMH",
+   "generation_id": "W5x8SObcWCiPM3YEGIvr"
+  },
+  "sent-red-yellow": {
+   "node_id": "YdMpQ4pY6NvwnRp7z9wI",
+   "generation_id": "LEa2jAeWLUZgo6ICy5Dm"
+  },
+  "sent-red-blue": {
+   "node_id": "b3sTfUbS8NQBtxFVp8Jl",
+   "generation_id": "96SKpJR26N9jlau0viiL"
+  },
+  "sent-green-red": {
+   "node_id": "AlJYB4FBPNttpzOM1WGl",
+   "generation_id": "nJUELza26MoPpDfElTS3"
+  },
+  "sent-green-yellow": {
+   "node_id": "km7nfhs6oSzALlSxmm3m",
+   "generation_id": "E4dFaXUuPudLZDJJoCKq"
+  },
+  "sent-green-blue": {
+   "node_id": "acYrJ52zVGAHL5MeRdqz",
+   "generation_id": "xiLEfo25dwR4uj8rwCoq"
+  },
+  "sent-yellow-red": {
+   "node_id": "m6xnCJlCy4TpqhWHRysa",
+   "generation_id": "aJx3Pl0VjDBhPs6khq1Z"
+  },
+  "sent-yellow-green": {
+   "node_id": "b4FPHfS0lfsCV1Kmh5MJ",
+   "generation_id": "jFtfl93WFIGy4o5rin8t"
+  },
+  "sent-yellow-blue": {
+   "node_id": "TEFjwumJMVblcVxzPI3V",
+   "generation_id": "QRJXdWrCyTeitM7NNDPX"
+  },
+  "sent-blue-red": {
+   "node_id": "GcJctXVJZpAh75Jrfamp",
+   "generation_id": "gOCyMKzOIbu4lBPdvvma"
+  },
+  "sent-blue-green": {
+   "node_id": "czph6jlJc4KGLyNkqOw5",
+   "generation_id": "ncSHZ7zTHZXZ7bJSC42e"
+  },
+  "sent-blue-yellow": {
+   "node_id": "uI4an5oYHhFMEUI4eRD2",
+   "generation_id": "ou0t5YzcwrDeyGhJu33Q"
+  },
+  "home-red": {
+   "node_id": "FhkZJ4C2hejNiDfOcrOI",
+   "generation_id": "NVtB9GU9tG0GGoTSTs2d"
+  },
+  "home-green": {
+   "node_id": "S0YhRMBaoCixVJNQOwqw",
+   "generation_id": "7tL6GId1wNh4oiv5E49S"
+  },
+  "home-yellow": {
+   "node_id": "aatfT6vNhGLWY2J9QX4P",
+   "generation_id": "zrE0JJojbiDU0TWYerL4"
+  },
+  "home-blue": {
+   "node_id": "QVJjdQ3KJE7i7XU1VYgA",
+   "generation_id": "HuR0BL8Ax5h1ziopFsmW"
+  },
+  "safe": {
+   "node_id": "ybMeXEOgVLbN3dxchu9Y",
+   "generation_id": "dcFlnyJoZiR6EnaJybly"
+  },
+  "cannot": {
+   "node_id": "Lr5LpNBdVycECisKwG9L",
+   "generation_id": "7zxF0FYhEg9puZ1NHlxt"
+  },
+  "try-this": {
+   "node_id": "wEDUpLC57GxTG1wBGS0A",
+   "generation_id": "WYrXFCYX2iERMDwAzhrU"
+  },
+  "why-send-red": {
+   "node_id": "VNxhGT4n0Xup3xSrIO2p",
+   "generation_id": "pjnpth0ARtAGH8sXXA8V"
+  },
+  "why-send-green": {
+   "node_id": "dnfSMiOAHI4xT7BAdFGX",
+   "generation_id": "wmIOVXfSuSLG6yNZ6ifT"
+  },
+  "why-send-yellow": {
+   "node_id": "TaeLt0pX1PwyoXQnhFz6",
+   "generation_id": "JRdjiKCWUbNIiilFN4p7"
+  },
+  "why-send-blue": {
+   "node_id": "cEWynir6AF7ilV6Z7fpW",
+   "generation_id": "zynMujoD5dEaq3cDKnVH"
+  },
+  "why-home": {
+   "node_id": "BdFmA85LO6OGcCAoWbDw",
+   "generation_id": "iq4nMYpk0D4T7ibK3SOs"
+  },
+  "why-out": {
+   "node_id": "QuxnEN3oll5oqbKmK76G",
+   "generation_id": "SbEfVkLg2JvsYpItwtwl"
+  },
+  "why-lane": {
+   "node_id": "vHMq5NTNPllgi3GAxJTc",
+   "generation_id": "rgMgUOlcSNseQlLY8onU"
+  },
+  "why-safe": {
+   "node_id": "wXXOUtIIaP7jRXtqOepW",
+   "generation_id": "BkHUBSqo1hblcURC1dlz"
+  },
+  "why-danger": {
+   "node_id": "ERzWNLnz0xuraVMtiB9q",
+   "generation_id": "VH9ZDlKn5jVoI05MsCG1"
+  },
+  "why-closer": {
+   "node_id": "XYryXBK5mynXs7EAeMeI",
+   "generation_id": "WEykto8lLLr3Gio3jRUL"
+  },
+  "hint-roll-first": {
+   "node_id": "9qZOomIT7hNJtaogQz0g",
+   "generation_id": "sra3Pp77CNeXDIWkhWXc"
+  },
+  "hint-wait": {
+   "node_id": "5W11kiMpFLPcJxpyaUhe",
+   "generation_id": "vSdG7H1fCHpQ94sVMY0e"
+  },
+  "wins-red": {
+   "node_id": "ryzgK1OpgEzQID8zIf1a",
+   "generation_id": "9iBWu74rhYD0u80IFddz"
+  },
+  "wins-green": {
+   "node_id": "m7RnkqThiccHAqSfZBcR",
+   "generation_id": "Vey5GEMp0D9lPbxtIUMJ"
+  },
+  "wins-yellow": {
+   "node_id": "vjKqwxYs9qlsW3rJQvos",
+   "generation_id": "SCs9D7UB2CksflGWkNRE"
+  },
+  "wins-blue": {
+   "node_id": "K2QOW0mgTZIEHccMI2H0",
+   "generation_id": "dtr4a4W3F7gDMd4PrGNj"
+  },
+  "voice-on": {
+   "node_id": "TfEPfWHNpNTxqyNDLKcZ",
+   "generation_id": "L5h7pJCqMBPkA1biqYQM"
+  },
+  "lesson-01": {
+   "node_id": "6olRqfBRq4exYQxy2kH7",
+   "generation_id": "sL3V0yWEKUCWuFCwA8vm"
+  },
+  "lesson-02": {
+   "node_id": "vPt17NfNEIWwX022kBNS",
+   "generation_id": "fyyrv0NVS7kSS2sCGx2L"
+  },
+  "lesson-03": {
+   "node_id": "d3yi3ckg6sbQM3XWarQl",
+   "generation_id": "KO1jxWLoQQUaEopP0yya"
+  },
+  "lesson-04": {
+   "node_id": "vW8rKohtxDIyHzjwJWSA",
+   "generation_id": "tSgk0QIa9yAODOuTeUfx"
+  },
+  "lesson-05": {
+   "node_id": "ArfZpV5TIYw5YcOi2m2O",
+   "generation_id": "KISqCZ65aYQgWlFWwSxB"
+  },
+  "lesson-06": {
+   "node_id": "BtejudUNvjWg4VCl1uJP",
+   "generation_id": "r0SRQRqEFVyjbCzLGF4g"
+  },
+  "lesson-07": {
+   "node_id": "pZymxphTTDkHdpaUDmNE",
+   "generation_id": "qoLpWNFRhhGGE5tzlJSS"
+  },
+  "lesson-08": {
+   "node_id": "HyFPlJPTIOmbhYMPy7bK",
+   "generation_id": "X0hiwvwdfkMixY87SIiG"
+  },
+  "lesson-09": {
+   "node_id": "Mn5njo9NsJmX3iiIgBb4",
+   "generation_id": "LanAFkto5Bq0azrmNJuu"
+  },
+  "lesson-10": {
+   "node_id": "gswbymGFaWwuyudLzfDO",
+   "generation_id": "qZKTpomksj0m9CsdXk4X"
+  },
+  "lesson-11": {
+   "node_id": "pJgAa1BEmpsZVttw6olj",
+   "generation_id": "41v7pndikBySVWsHzE0y"
+  },
+  "lesson-12": {
+   "node_id": "QGpkAMN0tNWH3o1RYTi1",
+   "generation_id": "XMB39MLw9YxOVl3ugJKV"
+  },
+  "lesson-13": {
+   "node_id": "f6AmrHkc1i7xKPOqiygc",
+   "generation_id": "4P3E6ByJV4fyPRiMDg5f"
+  },
+  "lesson-14": {
+   "node_id": "k0zNhecG7EysxHvP56q5",
+   "generation_id": "Yi1UZEDMroQrfieu6HFS"
+  },
+  "lesson-15": {
+   "node_id": "BnZBdwU4oz7uDf46XEGx",
+   "generation_id": "hHgz5ReHtkTciHNSVQQb"
+  },
+  "lesson-16": {
+   "node_id": "LROwvOCEheGUPd0BRAR6",
+   "generation_id": "nZcKiNbc142SZaOY3Cex"
+  },
+  "lesson-17": {
+   "node_id": "wJSasWR4PcZbu13Shpgn",
+   "generation_id": "HOyY1HtT42DxR6Naqu8l"
+  },
+  "lesson-18": {
+   "node_id": "KpS2PmzMShanII9x0IwL",
+   "generation_id": "i0hZg0jhngGkdmefcxOZ"
+  },
+  "lesson-19": {
+   "node_id": "KGG5JsCFq5obJ7ZmR8Fm",
+   "generation_id": "eKfNBAg2gj4eU4WPnBEl"
+  },
+  "lesson-20": {
+   "node_id": "l0Yv8p1H7jbmcPjwDjIY",
+   "generation_id": "844c9vOo0oK4i8HFIV8H"
+  },
+  "lesson-21": {
+   "node_id": "WbZ96psf4eCYvso79RcS",
+   "generation_id": "a3CAFk4nvIjLX86ZUAgV"
+  },
+  "lesson-22": {
+   "node_id": "JAGMGoG9iUzkEf6gUgl2",
+   "generation_id": "tRyfJ2uRfxyyjbCkbJvb"
+  },
+  "lesson-23": {
+   "node_id": "z9TblDUBvNzV52i9sLOr",
+   "generation_id": "JzuKZfzH2YoKiYXwgbRP"
+  },
+  "lesson-24": {
+   "node_id": "XebvcqQGvRqWY2wrJWbG",
+   "generation_id": "fc3mLIBJlBXQ0pSH5AIT"
+  }
+ }
+}

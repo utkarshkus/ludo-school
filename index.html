@@ -161,6 +161,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;l
 .d-shadow{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:12px;background:var(--ink);opacity:.3;filter:blur(3px);transform:translate(3px,4px)}
 .toss,.spin,.cube{display:block;width:54px;height:54px;transform-style:preserve-3d}
 .toss{position:relative}
+/* the tumbling cube can poke out of its tray; taps must fall through to whatever button is really there */
+.toss,.d-shadow{pointer-events:none}
 .face{position:absolute;inset:0;border:3px solid var(--ink);border-radius:8px;background:#fff}
 .face svg{display:block;width:100%;height:100%}
 .face .pip{fill:var(--ink)}
@@ -338,7 +340,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;l
     <h3>The helper</h3>
     <p>After every roll, each token that can move glows and bounces. With helper hints on, a dotted circle also shows where each one would land. Every step is counted on the board and out loud. The lamp button suggests a move and says why. Turn the helper off in the game setup once your child no longer needs it.</p>
     <h3>Voice and sounds</h3>
-    <p>The spoken voice and the sound effects have separate switches. Find both on the game setup screen and behind the speaker button during a game. The effects are the dice landing, pieces tapping along the squares, a piece sliding back when caught, and short chimes for a six, a token home and a win.</p>
+    <p>The voice is a set of recorded clips stored inside the app, made with ElevenLabs (the voice named Priya). If a clip is ever missing, the phone's own voice reads the line instead. The spoken voice and the sound effects have separate switches. Find both on the game setup screen and behind the speaker button during a game. The effects are the dice landing, pieces tapping along the squares, a piece sliding back when caught, and short chimes for a six, a token home and a win.</p>
     <h3>The dice</h3>
     <p>In a game every roll is drawn from the phone's secure random generator, with each number from 1 to 6 equally likely. The computer players use the same dice and get no help. Only the six lessons use fixed rolls, so that each rule can be shown.</p>
     <h3>Playing together on one phone</h3>
@@ -451,6 +453,7 @@ function pickMove(st,color,moves,level,rnd){
 /*ENGINE-END*/
 
 var NAME={red:'Red',green:'Green',yellow:'Yellow',blue:'Blue'};
+var WORD=['','One','Two','Three','Four','Five','Six'];
 var NS='http://www.w3.org/2000/svg';
 function $(s){return document.querySelector(s);}
 function el(tag,attrs,parent){
@@ -541,15 +544,56 @@ var sfx={
   no:function(){tone(170,0,0.1,'triangle',0.28,120);tone(150,0.13,0.12,'triangle',0.24,100);},
   win:function(){[523,659,784,1047,784,1047].forEach(function(f,i){tone(f,i*0.14,0.24,'sine',0.16);});}
 };
-function hush(){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}}
-function speak(text,queue){
-  if(!settings.voice) return;
+/* ---------- the voice ----------
+   Lines are spoken from recorded clips in voice/ (one file per phrase, listed in CLIPS below by tools/build_voice.py).
+   A line is split into the longest recorded phrases it is made of, and they play back to back.
+   If any part of a line has no clip, or a clip fails to load, the phone's own voice says it instead. */
+/*CLIPS-START*/var CLIPS={};/*CLIPS-END*/
+var CLIP_KEYS=Object.keys(CLIPS),vEl=null,vQueue=[],vBusy=false,vRun=0;
+function segment(text){
+  var out=[],i=0;
+  while(i<text.length){
+    var best=null;
+    for(var k=0;k<CLIP_KEYS.length;k++){
+      var t=CLIP_KEYS[k],e=i+t.length;
+      if(text.startsWith(t,i)&&(e===text.length||text.charAt(e)===' ')&&(!best||t.length>best.length)) best=t;
+    }
+    if(!best) return null;
+    out.push({id:CLIPS[best],text:best});
+    i+=best.length;while(text.charAt(i)===' ') i++;
+  }
+  return out.length?out:null;
+}
+function stopClips(){vRun++;vQueue=[];vBusy=false;if(vEl){vEl.onended=vEl.onerror=null;try{vEl.pause();}catch(e){}}}
+function nextClip(){
+  if(!vQueue.length){vBusy=false;return;}
+  vBusy=true;
+  var item=vQueue.shift(),run=vRun,fell=false;
+  // run changes when the line is cut short on purpose; only a clip that truly failed is handed to the phone's voice
+  function fallback(){if(fell||run!==vRun)return;fell=true;synthSpeak(item.text,true);nextClip();}
+  try{
+    vEl=vEl||new Audio();
+    vEl.onended=function(){if(run===vRun)nextClip();};vEl.onerror=fallback;
+    vEl.src='voice/'+item.id+'.mp3';
+    var p=vEl.play();if(p&&p.catch)p.catch(fallback);
+  }catch(e){fallback();}
+}
+function synthSpeak(text,queue){
   try{
     var s=window.speechSynthesis; if(!s||!window.SpeechSynthesisUtterance) return;
     if(!queue) s.cancel();
     var u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=queue?1.15:0.92;u.pitch=1.1;
     s.speak(u);
   }catch(e){}
+}
+function hush(){stopClips();try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}}
+function speak(text,queue){
+  if(!settings.voice) return;
+  var parts=segment(text);
+  if(!parts){if(!queue)stopClips();synthSpeak(text,queue);return;}
+  if(!queue) hush();
+  parts.forEach(function(x){vQueue.push(x);});
+  if(!vBusy) nextClip();
 }
 
 /* ---------- board drawing ---------- */
@@ -745,7 +789,7 @@ boardSvg.addEventListener('click',function(e){
   var mv=null;w.moves.forEach(function(m){if(m.i===i)mv=m;});
   if(!mv){
     t.classList.remove('shake');void t.getBoundingClientRect();t.classList.add('shake');sfx.no();
-    bubble('That token cannot move '+w.d+'. Try another one.',true);
+    bubble('That token cannot move. Try another one.',true);
     return;
   }
   waiters.token=null;w.res(mv);
@@ -838,7 +882,7 @@ async function gameLoop(id){
     var moves=legalMoves(G,c,d),extra=d===6;
     if(!moves.length){
       var allIn=G.tokens[c].every(function(s){return s===-1||s===HOME;});
-      bubble(allIn&&d!==6?N+' rolled '+d+'. Only a six brings a token out.':N+' rolled '+d+'. No token can move '+d+'.',human);
+      bubble((human?WORD[d]+'! ':N+' rolled '+d+'. ')+(allIn&&d!==6?'Only a six brings a token out.':'No token can move.'),human);
       if(human) sfx.no();
       await pause(id,human?800:500);
     } else {
@@ -846,7 +890,7 @@ async function gameLoop(id){
       if(human){
         showChoices(c,moves);
         var onlyOut=moves.every(function(m){return m.from===-1;});
-        bubble(onlyOut?'Six! Tap a token to bring it out.':N+' rolled '+d+'. Tap a glowing token.',true);
+        bubble(onlyOut?'Six! Tap a token to bring it out.':WORD[d]+'! Tap a glowing token.',true);
         mv=await waitToken(id,c,moves,d);
       } else {
         bubble(N+' rolled '+d+'.');
@@ -859,10 +903,10 @@ async function gameLoop(id){
       var msg='',hurtHuman=false;
       if(ev.captured.length){
         var vc=uniq(ev.captured.map(function(v){return v.color;}));
-        msg=N+' sent '+list(vc)+' back home! '+N+' rolls again.';
+        msg=N+' sent '+list(vc)+' back home!'+(human?' Roll again.':'');
         hurtHuman=vc.some(isHuman);
-      } else if(ev.home) msg=N+' got a token home! '+N+' rolls again.';
-      else if(d===6) msg='Six! '+N+' rolls again.';
+      } else if(ev.home) msg=N+' got a token home!'+(human?' Roll again.':'');
+      else if(d===6) msg=human?'Roll again.':N+' rolls again.';
       else if(ev.safe&&human&&settings.helper) msg='Safe square. Nobody can send this token back.';
       if(msg&&extra&&human) carry=msg;                       // same player, dice ready straight away
       else if(msg){bubble(msg,human||hurtHuman);carry=extra?msg:'';await pause(id,hurtHuman?900:human?700:450);}

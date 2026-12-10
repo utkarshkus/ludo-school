@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludo School voice check</title>
+<style>
+:root{color-scheme:light;--ink:#17183a;--paper:#fff8ea;--table:#262c63;--yellow:#f7b500;--red:#ef4a4a;--mute:#6b6e8f}
+body{margin:0;background:var(--table);color:var(--ink);font:16px/1.4 "Andika","Verdana","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{color:var(--paper);font-size:30px;margin:0 0 4px}
+.sub{color:#b9bde6;margin:0 0 16px}
+.row{display:flex;align-items:center;gap:12px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.row.missing{background:#f1e6e6;border-style:dashed}
+button{flex:none;width:44px;height:44px;border:3px solid var(--ink);border-radius:12px;background:var(--yellow);font:inherit;font-weight:700;cursor:pointer}
+button:disabled{background:#ddd;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.txt{flex:1}
+.id{display:block;font-size:12px;color:var(--mute)}
+.all{width:auto;padding:0 16px;margin:0 8px 16px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Voice check</h1>
+  <p class="sub" id="sum">Loading the list of lines.</p>
+  <button class="all" id="playAll">Play all in order</button><button class="all" id="stop">Stop</button>
+  <div id="list"></div>
+</main>
+<script>
+// Lists every line in voice/lines.json with a play button, so each recorded clip can be checked by ear.
+// A dashed row means voice/<id>.mp3 is not in the app yet; the app reads that line with the phone's own voice.
+(function(){
+  var audio=new Audio(),queue=[],rows={};
+  function play(id){audio.src='voice/'+id+'.mp3';audio.play().catch(function(){});mark(id);}
+  function mark(id){for(var k in rows)rows[k].style.outline='';if(rows[id])rows[id].style.outline='4px solid var(--yellow)';}
+  audio.onended=function(){if(queue.length)play(queue.shift());else mark(null);};
+  fetch('voice/lines.json').then(function(r){return r.json();}).then(function(d){
+    var ids=Object.keys(d.lines),have=0,box=document.getElementById('list');
+    return Promise.all(ids.map(function(id){
+      return fetch('voice/'+id+'.mp3',{method:'HEAD'}).then(function(r){return r.ok;}).catch(function(){return false;});
+    })).then(function(ok){
+      ids.forEach(function(id,n){
+        var row=document.createElement('div');row.className='row'+(ok[n]?'':' missing');rows[id]=row;
+        var b=document.createElement('button');b.textContent='Play';b.id='play-'+id;b.disabled=!ok[n];
+        b.setAttribute('aria-label','Play: '+d.prompts[id]);
+        b.onclick=function(){queue=[];play(id);};
+        var t=document.createElement('span');t.className='txt';t.textContent=d.prompts[id];
+        var s=document.createElement('span');s.className='id';s.textContent=id+(ok[n]?'':'  (no clip yet)');t.appendChild(s);
+        row.appendChild(b);row.appendChild(t);box.appendChild(row);
+        if(ok[n])have++;
+      });
+      document.getElementById('sum').textContent=have+' of '+ids.length+' lines have a recorded clip.';
+      document.getElementById('playAll').onclick=function(){queue=ids.filter(function(id,n){return ok[n];});if(queue.length)play(queue.shift());};
+      document.getElementById('stop').onclick=function(){queue=[];audio.pause();mark(null);};
+    });
+  }).catch(function(){document.getElementById('sum').textContent='Could not load voice/lines.json. Open this page from the hosted site, not from a file.';});
+})();
+</script>
+</body>
+</html>
