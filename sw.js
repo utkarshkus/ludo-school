@@ -1,5 +1,5 @@
 // Ludo School offline cache. Bump VERSION whenever any file changes.
-const VERSION = 'ludo-school-v8';
+const VERSION = 'ludo-school-v9';
 const FILES = [
   './',
   'index.html',
@@ -32,10 +32,22 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Cache first, so the game opens with no connection. Falls back to the network, then to the game page.
+// The game page comes from the network when online, so a new release shows on the next open,
+// and from the cache when offline. Everything else is cache first, falling back to the network.
 // Audio is answered whole from the cache, without Range handling, which is fine for clips this short.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request)
+        .then((r) => {
+          if (r.ok) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
+          return r;
+        })
+        .catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) =>
       hit || fetch(e.request).catch(() => caches.match('index.html'))
