@@ -1,5 +1,5 @@
 // Ludo School offline cache. Bump VERSION whenever any file changes.
-const VERSION = 'ludo-school-v7';
+const VERSION = 'ludo-school-v8';
 const FILES = [
   './',
   'index.html',
@@ -12,7 +12,7 @@ const FILES = [
   'icons/icon-maskable-512.png'
 ];
 // Recorded voice clips. This line is written by tools/build_voice.py.
-/*VOICE-START*/const VOICE = [];/*VOICE-END*/
+/*VOICE-START*/const VOICE = ["voice/bring-out.mp3", "voice/cannot.mp3", "voice/count-1.mp3", "voice/count-2.mp3", "voice/count-3.mp3", "voice/count-4.mp3", "voice/count-5.mp3", "voice/count-6.mp3", "voice/hint-roll-first.mp3", "voice/hint-wait.mp3", "voice/home-blue.mp3", "voice/home-green.mp3", "voice/home-red.mp3", "voice/home-yellow.mp3", "voice/lesson-01.mp3", "voice/lesson-02.mp3", "voice/lesson-03.mp3", "voice/lesson-04.mp3", "voice/lesson-05.mp3", "voice/lesson-06.mp3", "voice/lesson-07.mp3", "voice/lesson-08.mp3", "voice/lesson-09.mp3", "voice/lesson-10.mp3", "voice/lesson-11.mp3", "voice/lesson-12.mp3", "voice/lesson-13.mp3", "voice/lesson-14.mp3", "voice/lesson-15.mp3", "voice/lesson-16.mp3", "voice/lesson-17.mp3", "voice/lesson-18.mp3", "voice/lesson-19.mp3", "voice/lesson-20.mp3", "voice/lesson-21.mp3", "voice/lesson-22.mp3", "voice/lesson-23.mp3", "voice/lesson-24.mp3", "voice/no-move.mp3", "voice/only-six.mp3", "voice/roll-1.mp3", "voice/roll-2.mp3", "voice/roll-3.mp3", "voice/roll-4.mp3", "voice/roll-5.mp3", "voice/roll-6.mp3", "voice/roll-again.mp3", "voice/safe.mp3", "voice/sent-blue-green.mp3", "voice/sent-blue-red.mp3", "voice/sent-blue-yellow.mp3", "voice/sent-green-blue.mp3", "voice/sent-green-red.mp3", "voice/sent-green-yellow.mp3", "voice/sent-red-blue.mp3", "voice/sent-red-green.mp3", "voice/sent-red-yellow.mp3", "voice/sent-yellow-blue.mp3", "voice/sent-yellow-green.mp3", "voice/sent-yellow-red.mp3", "voice/tap-blue.mp3", "voice/tap-glowing.mp3", "voice/tap-green.mp3", "voice/tap-red.mp3", "voice/tap-yellow.mp3", "voice/try-this.mp3", "voice/voice-on.mp3", "voice/why-closer.mp3", "voice/why-danger.mp3", "voice/why-home.mp3", "voice/why-lane.mp3", "voice/why-out.mp3", "voice/why-safe.mp3", "voice/why-send-blue.mp3", "voice/why-send-green.mp3", "voice/why-send-red.mp3", "voice/why-send-yellow.mp3", "voice/wins-blue.mp3", "voice/wins-green.mp3", "voice/wins-red.mp3", "voice/wins-yellow.mp3"];/*VOICE-END*/
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
