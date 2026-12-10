@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.utkarshkus.ludoschool",
+      "sha256_cert_fingerprints": [
+        "DF:94:8D:94:B2:0A:03:F6:2E:C4:0C:1B:82:D8:64:2C:FF:D9:71:D6:D7:58:10:3C:A8:18:71:FE:11:F4:C4:6D"
+      ]
+    }
+  }
+]
